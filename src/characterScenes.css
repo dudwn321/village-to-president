@@ -1,0 +1,80 @@
+.careerScene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 12px;
+  background: #172235 center / cover no-repeat;
+}
+.careerSceneSelection {
+  width: min(100%, 320px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 12px;
+}
+.careerSceneSprite {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 12.3%;
+  width: auto;
+  height: 72%;
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: contain;
+}
+.careerSceneSelection .careerSceneSprite {
+  bottom: 11.3%;
+}
+.careerSceneLegacy {
+  position: absolute;
+  inset: 0 0 15%;
+  display: grid;
+  place-items: end center;
+}
+.careerAvatarOptions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0 18px;
+}
+.careerAvatarOptions button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 3px 0 5px;
+  color: #eee4ce;
+  background: #1a2638;
+  border: 1px solid #586479;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.careerAvatarOptions button[aria-pressed="true"] {
+  border-color: #e7c47e;
+  background: #354258;
+  box-shadow: inset 0 0 0 1px #e7c47e;
+}
+.careerAvatarOptions button:focus-visible {
+  outline: 2px solid #fff0be;
+  outline-offset: 2px;
+}
+.careerAvatarOptions img {
+  width: 100%;
+  height: clamp(48px, 14vw, 82px);
+  object-fit: contain;
+}
+.heroPanel > .careerScene { margin-block: 6px; }
+.heroPanel.careerSceneHero {
+  height: auto;
+  display: block;
+  padding: 8px;
+}
+.heroPanel.careerSceneHero::after { display: none; }
+.heroPanel.careerSceneHero > .heroDecor,
+.heroPanel.careerSceneHero > .heroBio {
+  position: static;
+  transform: none;
+  text-align: center;
+}
+
+.careerSceneHero-gap > .heroDecor { color: #e1c390; }

@@ -1,0 +1,45 @@
+@media (max-width: 640px) {
+  .appShell {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .gameScreen { padding: 12px clamp(7px, 3vw, 15px) 22px; }
+  .gameScreen .gameHeader { padding-block: 5px 11px; }
+  .gameScreen .headerControls button,
+  .gameScreen .managementHeader button,
+  .gameScreen .subMenu button,
+  .hallActions button,
+  .gameAudio summary { min-height: 44px; }
+  .gameScreen .metrics > *,
+  .gameScreen .categoryGrid > *,
+  .gameScreen .candidateGrid > *,
+  .gameScreen .rosterGrid > *,
+  .gameScreen .activityTitle > b { min-width: 0; overflow-wrap: anywhere; }
+  .gameScreen .activityTitle { gap: 5px 8px; flex-wrap: wrap; }
+  .gameScreen .activityTitle span { flex-shrink: 0; }
+  .gameScreen .separatePage .subMenu > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .gameScreen .separatePage .subMenu button { line-height: 1.35; word-break: keep-all; }
+  .appShell .overlay { padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+  .appShell .overlay :is(.modal,.eventModal) { width: min(100%, 460px); max-height: 88dvh; overscroll-behavior: contain; }
+  .appShell .eventChoices button { touch-action: manipulation; min-height: 46px; }
+  .appShell .compactEvent .choiceText { font-size: 14px; }
+  .appShell .compactEvent .choiceText > strong { font-size: inherit; }
+  .appShell .compactEvent .choiceText small { line-height: 1.45; }
+  .appShell :is(input:not([type=range]):not([type=checkbox]),select,textarea) { font-size: 16px; }
+}
+@media (max-width: 375px) {
+  .gameScreen .headerControls { gap: 5px; }
+  .gameScreen .headerControls .timeToggle { min-width: 0; padding-inline: 8px; }
+  .gameScreen .headerControls .homeBtn { padding-inline: 8px; }
+  .gameScreen .metrics strong { font-size: 12px; }
+  .gameScreen .metrics small { flex-wrap: wrap; }
+  .gameScreen .panelContent { padding-inline: 9px; }
+}
+
+.campaignShortcut { justify-self: start; align-self: flex-start; margin-top: 4px; }
+@media (max-width: 640px) {
+  .campaignShortcut { min-height: 44px; }
+}

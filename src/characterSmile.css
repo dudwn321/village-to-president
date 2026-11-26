@@ -1,0 +1,59 @@
+.careerScene:has(> .careerSceneSmile) { container-type: inline-size; }
+
+.careerSceneSmile {
+  position: absolute;
+  left: 50%;
+  bottom: 12.3%;
+  height: 72%;
+  aspect-ratio: 373 / 669;
+  transform: translateX(-50%);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.careerSceneSmile > span:not(.careerSmileReaction) { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 96%; }
+.careerSceneSmile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.careerSmileHidden { visibility: hidden; }
+.careerSmileVisible { visibility: visible; }
+.careerSceneSmile:focus-visible { outline: 2px solid #e7c47e; outline-offset: 2px; }
+
+.careerSmileReaction {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + var(--reaction-offset));
+  pointer-events: none;
+  font-size: clamp(25px, 10cqw, 48px);
+  line-height: 1;
+  animation: careerSmileFloat 1.1s ease-out both;
+}
+
+@keyframes careerSmileFloat {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(.85); }
+  18% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -34px) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careerSmileReaction {
+    transform: translateX(-50%);
+    animation-name: careerSmileFade;
+  }
+
+  @keyframes careerSmileFade {
+    0%, 100% { opacity: 0; }
+    18%, 70% { opacity: 1; }
+  }
+}
+
+.careerSceneHero .careerSceneSmile { height: 79%; }
+.careerSceneHero .careerSceneLegacy .character { scale: 1.1; transform-origin: center bottom; }
