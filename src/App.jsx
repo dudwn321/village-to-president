@@ -710,7 +710,7 @@ function App(){
  </div></div>}
  {group===null&&<NationalGovernmentPanel game={game}/>}
  {game.phase==='president'&&!game.ended&&group===null&&<PresidentialAgenda game={game} change={change}/>}
- <div className="adPlacement"><small>광고</small>Google 광고 배치 예정</div><footer className="gameFooter"></footer>
+ <footer className="gameFooter"></footer>
  
     {game.event==='party_offer'&&
     <div className="overlay eventOverlay"><div className="eventModal priorityEvent">
@@ -1001,7 +1001,7 @@ function TitleQna({onHome}){
   </details>)}
   </section>
   <button className="hallArchiveReturn" onClick={onHome}>← 타이틀로 돌아가기</button>
- <HallArchiveAd/>
+ 
  </main>;
 }
 
@@ -1198,7 +1198,7 @@ function HallPage({game,currentEnding,onHome,onNew,onBoard}){
     document.getElementById('hall-board-list')?.scrollIntoView({block:'start'});
    }}>내가 올린 글</button>}
   </div>
-  <HallArchiveAd/>
+  
  </main>;
 }
 
@@ -1244,39 +1244,6 @@ function HallRecordDetails({retrospective}){
    </section>
  </>;
 }
-
-function HallArchiveAd(){
- const client=import.meta.env.VITE_ADSENSE_CLIENT?.trim();
- const slot=import.meta.env.VITE_ADSENSE_HALL_SLOT?.trim();
- const configured=/^ca-pub-\d+$/.test(client)&&/^\d+$/.test(slot);
- const adRef=useRef(null);
- useEffect(()=>{
-  if(!configured||!adRef.current||adRef.current.dataset.requested)return;
-  const scriptUrl='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-  if(!document.querySelector('script[src^="'+scriptUrl+'"]')){
-   const script=document.createElement('script');
-   script.async=true;
-   script.crossOrigin='anonymous';
-   script.src=scriptUrl+'?client='+encodeURIComponent(client);
-   document.head.append(script);
-  }
-  try{
-   (window.adsbygoogle??=[]).push({});
-   adRef.current.dataset.requested='true';
-  }catch{/* The archive remains usable if the ad fails. */}
- },[client,configured]);
- return (
-  <aside className="hallArchiveAd" data-hall-ad-area="visible" aria-label="광고"
-   style={{minHeight:96,padding:'12px 16px',border:'1px solid #786342',
-    borderRadius:12,background:'#111a2b',color:'#f0cc8b',textAlign:'center'}}>
-   <small>광고</small>
-   {configured && <ins className="adsbygoogle" ref={adRef} style={{display:'block'}}
-    data-ad-client={client} data-ad-slot={slot} data-ad-format="auto"
-    data-full-width-responsive="true"/>}
-  </aside>
- );
-}
-
 
 function AdviserFace({person}){
  if(!person) return <span aria-hidden="true">👤</span>;
